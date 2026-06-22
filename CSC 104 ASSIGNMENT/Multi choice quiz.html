@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; }
+  </style>
+</head>
+<body>
+
+  <h1>Quiz Time</h1>
+
+  <h2 id="questionText"></h2>
+
+  <button id="btn0"></button><br><br>
+  <button id="btn1"></button><br><br>
+  <button id="btn2"></button><br><br>
+  <button id="btn3"></button><br><br>
+
+  <p id="resultText"></p>
+
+  <script>
+    let questions = [
+      {
+        question: "What does DOM stand for?",
+        options: ["Document Object Model", "Data Object Model", "Document Order Model", "Display Object Model"],
+        answer: "Document Object Model"
+      },
+      {
+        question: "Which keyword is used for class inheritance in JavaScript?",
+        options: ["inherits", "extends", "implements", "super"],
+        answer: "extends"
+      },
+      {
+        question: "Which method selects the FIRST matching element?",
+        options: ["querySelectorAll()", "getElementsByClassName()", "querySelector()", "getElementsByTagName()"],
+        answer: "querySelector()"
+      },
+      {
+        question: "Which JSON method converts a string into a JS object?",
+        options: ["JSON.stringify()", "JSON.parse()", "JSON.convert()", "JSON.toObject()"],
+        answer: "JSON.parse()"
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    showQuestion();
+
+    function showQuestion() {
+      let q = questions[current];
+      document.getElementById("questionText").innerText = q.question;
+      document.getElementById("btn0").innerText = q.options[0];
+      document.getElementById("btn1").innerText = q.options[1];
+      document.getElementById("btn2").innerText = q.options[2];
+      document.getElementById("btn3").innerText = q.options[3];
+    }
+
+    document.getElementById("btn0").onclick = function() { checkAnswer(this.innerText); };
+    document.getElementById("btn1").onclick = function() { checkAnswer(this.innerText); };
+    document.getElementById("btn2").onclick = function() { checkAnswer(this.innerText); };
+    document.getElementById("btn3").onclick = function() { checkAnswer(this.innerText); };
+
+    function checkAnswer(selected) {
+      let q = questions[current];
+
+      if (selected == q.answer) {
+        document.body.style.backgroundColor = "lightgreen";
+        score = score + 1;
+      } else {
+        document.body.style.backgroundColor = "lightcoral";
+      }
+
+      current = current + 1;
+
+      if (current < questions.length) {
+        showQuestion();
+      } else {
+        document.getElementById("questionText").innerText = "Quiz finished!";
+        document.getElementById("btn0").style.display = "none";
+        document.getElementById("btn1").style.display = "none";
+        document.getElementById("btn2").style.display = "none";
+        document.getElementById("btn3").style.display = "none";
+        showResult();
+      }
+    }
+
+    function showResult() {
+      let remark = "";
+
+      if (score == questions.length) {
+        remark = "Excellent!";
+      } else if (score >= questions.length / 2) {
+        remark = "Good job!";
+      } else {
+        remark = "Keep practicing!";
+      }
+
+      document.getElementById("resultText").innerText = "Score: " + score + " / " + questions.length + ". " + remark;
+    }
+  </script>
+</body>
+</html>

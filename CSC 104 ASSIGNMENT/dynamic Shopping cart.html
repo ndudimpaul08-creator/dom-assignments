@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shopping Cart</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; }
+    button { margin-left: 10px; }
+  </style>
+</head>
+<body>
+
+  <h1>Shopping Cart</h1>
+
+  <h2>Products</h2>
+  <div id="productList"></div>
+
+  <h2>Cart</h2>
+  <div id="cartList"></div>
+
+  <h3>Total: ₦<span id="totalPrice">0</span></h3>
+
+  <script>
+    let products = [
+      { name: "Notebook", price: 500 },
+      { name: "Pen", price: 150 },
+      { name: "Backpack", price: 5000 },
+      { name: "Water Bottle", price: 1200 },
+      { name: "Headphones", price: 8000 }
+    ];
+
+    let cart = [];
+
+    function addToCart(i) {
+      cart.push(products[i]);
+      render();
+    }
+
+    function removeFromCart(i) {
+      cart.splice(i, 1);
+      render();
+    }
+
+    function render() {
+      let productHTML = "";
+      for (let i = 0; i < products.length; i++) {
+        productHTML += "<p>" + products[i].name + " - ₦" + products[i].price +
+          " <button onclick='addToCart(" + i + ")'>Add to Cart</button></p>";
+      }
+      document.getElementById("productList").innerHTML = productHTML;
+
+      let cartHTML = "";
+      let total = 0;
+      for (let i = 0; i < cart.length; i++) {
+        cartHTML += "<p>" + cart[i].name + " - ₦" + cart[i].price +
+          " <button onclick='removeFromCart(" + i + ")'>Remove</button></p>";
+        total += cart[i].price;
+      }
+      document.getElementById("cartList").innerHTML = cartHTML;
+      document.getElementById("totalPrice").innerText = total;
+    }
+
+    render();
+  </script>
+</body>
+</html>

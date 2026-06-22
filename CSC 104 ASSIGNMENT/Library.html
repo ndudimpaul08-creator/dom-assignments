@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Library Management System</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; }
+    input { margin-right: 5px; }
+    .unavailable { color: gray; text-decoration: line-through; }
+  </style>
+</head>
+<body>
+
+  <h1>Library Management System</h1>
+
+  <input type="text" id="titleInput" placeholder="Title">
+  <input type="text" id="authorInput" placeholder="Author">
+  <input type="text" id="yearInput" placeholder="Year">
+  <button onclick="addBook()">Add Book</button>
+
+  <h2>All Books</h2>
+  <ul id="bookList"></ul>
+
+  <h2>Available Books</h2>
+  <ul id="availableList"></ul>
+
+  <script>
+    class Book {
+      constructor(title, author, year) {
+        this.title = title;
+        this.author = author;
+        this.year = year;
+        this.available = true;
+      }
+    }
+
+    class Library {
+      constructor() {
+        this.books = [];
+      }
+
+      addBook(book) {
+        this.books.push(book);
+      }
+
+      borrowBook(title) {
+        for (let i = 0; i < this.books.length; i++) {
+          if (this.books[i].title === title && this.books[i].available) {
+            this.books[i].available = false;
+          }
+        }
+      }
+
+      returnBook(title) {
+        for (let i = 0; i < this.books.length; i++) {
+          if (this.books[i].title === title && !this.books[i].available) {
+            this.books[i].available = true;
+          }
+        }
+      }
+
+      listAvailableBooks() {
+        let result = [];
+        for (let i = 0; i < this.books.length; i++) {
+          if (this.books[i].available) {
+            result.push(this.books[i]);
+          }
+        }
+        return result;
+      }
+    }
+
+    let library = new Library();
+    library.addBook(new Book("Things Fall Apart", "Chinua Achebe", 1958));
+    library.addBook(new Book("Half of a Yellow Sun", "Adichie", 2006));
+
+    function addBook() {
+      let title = document.getElementById("titleInput").value;
+      let author = document.getElementById("authorInput").value;
+      let year = document.getElementById("yearInput").value;
+
+      if (title === "" || author === "" || year === "") {
+        alert("Please fill all fields");
+        return;
+      }
+
+      library.addBook(new Book(title, author, year));
+      document.getElementById("titleInput").value = "";
+      document.getElementById("authorInput").value = "";
+      document.getElementById("yearInput").value = "";
+      render();
+    }
+
+    function toggleBook(title, available) {
+      if (available) {
+        library.borrowBook(title);
+      } else {
+        library.returnBook(title);
+      }
+      render();
+    }
+
+    function render() {
+      let bookList = document.getElementById("bookList");
+      bookList.innerHTML = "";
+
+      for (let i = 0; i < library.books.length; i++) {
+        let book = library.books[i];
+        let li = document.createElement("li");
+        li.className = book.available ? "" : "unavailable";
+        li.innerHTML = book.title + " by " + book.author + " (" + book.year + ") ";
+
+        let btn = document.createElement("button");
+        btn.innerText = book.available ? "Borrow" : "Return";
+        btn.onclick = function() {
+          toggleBook(book.title, book.available);
+        };
+
+        li.appendChild(btn);
+        bookList.appendChild(li);
+      }
+
+      let availableList = document.getElementById("availableList");
+      availableList.innerHTML = "";
+      let available = library.listAvailableBooks();
+
+      for (let i = 0; i < available.length; i++) {
+        let li = document.createElement("li");
+        li.innerText = available[i].title + " by " + available[i].author;
+        availableList.appendChild(li);
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

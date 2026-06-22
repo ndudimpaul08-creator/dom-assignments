@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registration Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; }
+    input { padding: 6px; width: 250px; }
+    .ok { color: green; }
+    .bad { color: red; }
+  </style>
+</head>
+<body>
+
+  <h1>Register</h1>
+
+  <p>
+    Username: <input type="text" id="usernameInput">
+    <span id="usernameMsg"></span>
+  </p>
+
+  <p>
+    Password: <input type="text" id="passwordInput">
+    <span id="passwordMsg"></span>
+  </p>
+
+  <p>
+    Phone: <input type="text" id="phoneInput" placeholder="+2348012345678">
+    <span id="phoneMsg"></span>
+  </p>
+
+  <script>
+    let usernamePattern = /^[a-zA-Z0-9]{5,15}$/;
+    let passwordPattern = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[\W_]).{8,}$/;
+    let phonePattern = /^\+234[0-9]{10}$/;
+
+    document.getElementById("usernameInput").onkeyup = function() {
+      let value = this.value;
+      let msg = document.getElementById("usernameMsg");
+
+      if (usernamePattern.test(value)) {
+        msg.innerText = "Valid";
+        msg.className = "ok";
+      } else {
+        msg.innerText = "Invalid (5-15 letters/numbers)";
+        msg.className = "bad";
+      }
+    };
+
+    document.getElementById("passwordInput").onkeyup = function() {
+      let value = this.value;
+      let msg = document.getElementById("passwordMsg");
+
+      if (passwordPattern.test(value)) {
+        msg.innerText = "Valid";
+        msg.className = "ok";
+      } else {
+        msg.innerText = "Needs 8+ chars, 1 uppercase, 1 number, 1 symbol";
+        msg.className = "bad";
+      }
+    };
+
+    document.getElementById("phoneInput").onkeyup = function() {
+      let value = this.value;
+      let msg = document.getElementById("phoneMsg");
+
+      if (phonePattern.test(value)) {
+        msg.innerText = "Valid";
+        msg.className = "ok";
+      } else {
+        msg.innerText = "Format: +234 then 10 digits";
+        msg.className = "bad";''
+      }
+    };
+  </script>
+</body>
+</html>
